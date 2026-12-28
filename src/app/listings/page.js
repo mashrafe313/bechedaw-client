@@ -113,6 +113,18 @@ function Browse() {
         </button>
       </div>
 
+      {(filters.search || filters.category || filters.condition || filters.location || filters.minPrice || filters.maxPrice) && (
+        <div className="flex flex-wrap items-center gap-2 mt-6">
+          <span className="text-sm opacity-65">Active filters:</span>
+          {[filters.search, filters.category, filters.condition, filters.location,
+            filters.minPrice && `min ৳${filters.minPrice}`, filters.maxPrice && `max ৳${filters.maxPrice}`]
+            .filter(Boolean).map((chip) => (
+              <span key={chip} className="badge badge-primary badge-outline capitalize">{chip}</span>
+            ))}
+          <button onClick={reset} className="btn btn-ghost btn-xs">Clear all</button>
+        </div>
+      )}
+
       <div className="mt-10">
         {listings === null ? (
           <ListingGridSkeleton />
