@@ -82,10 +82,10 @@ export default function ListingDetailsPage() {
       </div>
 
       <div className="grid gap-10 lg:grid-cols-2">
-        <div>
-          <figure className="rounded-3xl overflow-hidden border border-base-300 shadow-sm h-[420px]">
+        <div className="min-w-0 w-full">
+          <figure className="rounded-3xl overflow-hidden border border-base-300 shadow-sm w-full max-w-full h-72 sm:h-[420px] m-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={listing.images?.[activeImage]} alt={listing.title} className="h-full w-full object-cover" />
+            <img src={listing.images?.[activeImage]} alt={listing.title} className="block h-full w-full max-w-full object-cover object-center" />
           </figure>
           {listing.images?.length > 1 && (
             <div className="flex gap-3 mt-3">
@@ -93,7 +93,7 @@ export default function ListingDetailsPage() {
                 <button
                   key={i}
                   onClick={() => setActiveImage(i)}
-                  className={`w-20 h-20 rounded-xl overflow-hidden border-2 ${i === activeImage ? "border-primary" : "border-transparent"}`}
+                  className={`w-20 h-20 shrink-0 rounded-xl overflow-hidden border-2 ${i === activeImage ? "border-primary" : "border-transparent"}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={src} alt="" className="h-full w-full object-cover" />
