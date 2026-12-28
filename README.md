@@ -1,7 +1,7 @@
 # Bechedaw.com — Community Buy & Sell Marketplace for Pre-Owned Goods
 
-**Live site:** _add deployed client URL here_
-**Server repository:** _add server GitHub repo URL here_
+**Live site:** https://bechedaw-client-professionals8.vercel.app
+**Server repository:** https://github.com/mashrafe313/bechedaw-server
 
 Bechedaw.com is a full-stack, role-based community marketplace where verified
 sellers list pre-owned products and buyers discover, purchase and review them
