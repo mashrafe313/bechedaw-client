@@ -76,12 +76,12 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-base-100/95 backdrop-blur border-b border-base-300 shadow-sm">
-      <div className="navbar max-w-7xl mx-auto px-4 gap-2">
+      <div className="navbar max-w-7xl mx-auto w-full px-2 sm:px-4 gap-1 sm:gap-2 min-h-14">
         <div className="navbar-start w-auto">
-          <button className="btn btn-ghost lg:hidden" aria-label="Toggle menu" onClick={() => setMobileOpen((v) => !v)}>
+          <button className="btn btn-ghost btn-sm px-2 lg:hidden" aria-label="Toggle menu" onClick={() => setMobileOpen((v) => !v)}>
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
-          <Link href="/" className="flex items-center gap-2 text-lg sm:text-xl font-extrabold whitespace-nowrap font-display">
+          <Link href="/" className="flex items-center gap-1.5 sm:gap-2 text-base sm:text-xl font-extrabold whitespace-nowrap font-display">
             <span className="bg-primary text-primary-content rounded-xl p-1.5"><Tag size={20} /></span>
             Bechedaw<span className="text-accent -ml-2">.com</span>
           </Link>
@@ -97,7 +97,7 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        <div className="navbar-end w-auto flex-1 lg:flex-none gap-1">
+        <div className="navbar-end w-auto flex-none ml-auto gap-0.5 sm:gap-1">
           <form onSubmit={submitSearch} className="hidden md:flex items-center">
             <label className="input input-bordered input-sm flex items-center gap-2 w-44 xl:w-56">
               <Search size={15} className="opacity-60" />
@@ -132,7 +132,7 @@ export default function Navbar() {
               </div>
               <div className="dropdown dropdown-end">
                 <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar" title={user.name}>
-                  <div className="w-10 rounded-full ring ring-primary ring-offset-2 ring-offset-base-100">
+                  <div className="w-9 sm:w-10 rounded-full ring ring-primary ring-offset-2 ring-offset-base-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={user.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name || "Bechedaw User")}&background=059669&color=fff&size=150`} alt={user.name || "Profile"} />
                   </div>
@@ -157,7 +157,7 @@ export default function Navbar() {
           ) : (
             <>
               <Link href="/login" className="btn btn-ghost btn-sm hidden sm:inline-flex">Login</Link>
-              <Link href="/register" className="btn btn-primary btn-sm">Register</Link>
+              <Link href="/register" className="btn btn-primary btn-sm px-2.5 sm:px-4">Register</Link>
             </>
           )}
         </div>
