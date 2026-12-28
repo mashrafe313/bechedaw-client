@@ -9,7 +9,7 @@ import { useAuth } from "@/context/AuthContext";
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { register } = useAuth();
+  const { register, loginWithGoogle } = useAuth();
   const [role, setRole] = useState("user");
   const [photo, setPhoto] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -145,6 +145,24 @@ export default function RegisterPage() {
             {busy ? "Creating account…" : role === "seller" ? "Register as Seller" : "Register"}
           </button>
         </form>
+        <div className="divider">OR</div>
+        <button
+          type="button"
+          onClick={async () => {
+            try {
+              const user = await loginWithGoogle();
+              if (user) {
+                toast.success("Signed in with Google");
+                router.push("/");
+              }
+            } catch (err) {
+              toast.error(err.message);
+            }
+          }}
+          className="btn btn-outline w-full gap-3"
+        >
+          <span className="font-extrabold text-lg" style={{ color: "#4285F4" }}>G</span> Register with Google
+        </button>
         <p className="text-center text-sm opacity-75 mt-6">
           Already have an account? <Link href="/login" className="link link-primary font-semibold">Login</Link>
         </p>
