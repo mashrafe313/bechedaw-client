@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default, dark;
+}
+
+[data-theme="light"] {
+  --color-primary: oklch(52% 0.13 162);
+  --color-primary-content: oklch(98% 0.01 160);
+  --color-secondary: oklch(30% 0.04 200);
+  --color-accent: oklch(76% 0.16 72);
+  --color-accent-content: oklch(25% 0.05 60);
+  --color-base-100: oklch(99% 0.004 160);
+  --color-base-200: oklch(96% 0.008 160);
+  --color-base-300: oklch(91% 0.012 160);
+}
+
+[data-theme="dark"] {
+  --color-primary: oklch(68% 0.14 162);
+  --color-primary-content: oklch(18% 0.03 160);
+  --color-secondary: oklch(82% 0.03 200);
+  --color-accent: oklch(80% 0.15 72);
+  --color-base-100: oklch(19% 0.015 200);
+  --color-base-200: oklch(23% 0.015 200);
+  --color-base-300: oklch(29% 0.018 200);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-inter), system-ui, sans-serif; }
+h1, h2, h3, .font-display { font-family: var(--font-sora), var(--font-inter), system-ui, sans-serif; }
