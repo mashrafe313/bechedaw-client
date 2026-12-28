@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Mail, MapPin, Phone, Send, Tag } from "lucide-react";
 import { toast } from "sonner";
+import { api } from "@/lib/api";
 
 function XLogo() {
   return (
@@ -15,6 +16,10 @@ function XLogo() {
 
 export default function Footer() {
   const [email, setEmail] = useState("");
+  const [categories, setCategories] = useState([]);
+  useEffect(() => {
+    api.get("/api/categories").then((r) => setCategories((r.data || []).slice(0, 5))).catch(() => {});
+  }, []);
   return (
     <footer className="bg-neutral text-neutral-content mt-auto">
       <div className="max-w-7xl mx-auto px-4 py-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
@@ -43,6 +48,9 @@ export default function Footer() {
             <li><Link href="/categories" className="hover:text-accent">Categories</Link></li>
             <li><Link href="/become-seller" className="hover:text-accent">Become a Seller</Link></li>
             <li><Link href="/register" className="hover:text-accent">Register</Link></li>
+            {categories.map((c) => (
+              <li key={c._id}><Link href={`/listings?category=${encodeURIComponent(c.name)}`} className="hover:text-accent">{c.name}</Link></li>
+            ))}
           </ul>
         </nav>
 
