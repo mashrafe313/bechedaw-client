@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { LogIn } from "lucide-react";
+import { Eye, EyeOff, LogIn } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth, dashboardPath } from "@/context/AuthContext";
 
@@ -12,6 +12,7 @@ function LoginForm() {
   const params = useSearchParams();
   const { login, loginWithGoogle } = useAuth();
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -52,7 +53,12 @@ function LoginForm() {
           </label>
           <label className="form-control">
             <span className="label-text font-semibold mb-2">Password</span>
-            <input name="password" type="password" required className="input input-bordered w-full" placeholder="Your password" />
+            <span className="join w-full">
+              <input name="password" type={showPassword ? "text" : "password"} required className="input input-bordered join-item w-full" placeholder="Your password" />
+              <button type="button" className="btn btn-outline join-item" onClick={() => setShowPassword((v) => !v)} aria-label="Toggle password visibility">
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+            </span>
           </label>
           <button className="btn btn-primary gap-2" disabled={busy}>
             {busy ? <span className="loading loading-spinner loading-sm" /> : <LogIn size={17} />}

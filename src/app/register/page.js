@@ -14,6 +14,8 @@ export default function RegisterPage() {
   const [photo, setPhoto] = useState("");
   const [uploading, setUploading] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [password, setPassword] = useState("");
+  const strength = [password.length >= 6, /[A-Z]/.test(password), /[a-z]/.test(password), /\d/.test(password)].filter(Boolean).length;
 
   const uploadPhoto = async (file) => {
     if (!file) return;
@@ -130,7 +132,13 @@ export default function RegisterPage() {
           </div>
           <label className="form-control">
             <span className="label-text font-semibold mb-2">Password</span>
-            <input name="password" type="password" required className="input input-bordered w-full" placeholder="Min. 6 chars, upper + lowercase" />
+            <input name="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="input input-bordered w-full" placeholder="Min. 6 chars, upper + lowercase" />
+            <span className="flex gap-1 mt-2">
+              {[1,2,3,4].map((i) => (
+                <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= strength ? (strength <= 2 ? "bg-warning" : "bg-success") : "bg-base-300"}`} />
+              ))}
+            </span>
+            <span className="text-xs opacity-60 mt-1">{password ? ["Too weak","Weak","Okay","Good","Strong"][strength] : "Use at least 6 characters with upper and lowercase letters."}</span>
           </label>
           <button className="btn btn-primary gap-2" disabled={busy || uploading}>
             {busy ? <span className="loading loading-spinner loading-sm" /> : <UserPlus size={17} />}
