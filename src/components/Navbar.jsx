@@ -81,7 +81,7 @@ export default function Navbar() {
           <button className="btn btn-ghost lg:hidden" aria-label="Toggle menu" onClick={() => setMobileOpen((v) => !v)}>
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
-          <Link href="/" className="flex items-center gap-2 text-xl font-extrabold font-display">
+          <Link href="/" className="flex items-center gap-2 text-lg sm:text-xl font-extrabold whitespace-nowrap font-display">
             <span className="bg-primary text-primary-content rounded-xl p-1.5"><Tag size={20} /></span>
             Bechedaw<span className="text-accent -ml-2">.com</span>
           </Link>
@@ -119,7 +119,7 @@ export default function Navbar() {
                     {unread > 0 && <span className="badge badge-error badge-xs indicator-item">{unread}</span>}
                   </span>
                 </button>
-                <ul tabIndex={0} className="menu dropdown-content bg-base-100 rounded-box z-50 mt-3 w-80 p-2 shadow-lg border border-base-300 max-h-96 overflow-y-auto">
+                <ul tabIndex={0} className="menu dropdown-content bg-base-100 rounded-box z-50 mt-3 w-[calc(100vw-2rem)] max-w-80 p-2 shadow-lg border border-base-300 max-h-96 overflow-y-auto">
                   <li className="menu-title">Notifications</li>
                   {notifications.length === 0 && <li className="px-3 py-2 opacity-60">No notifications yet</li>}
                   {notifications.map((n) => (
@@ -134,7 +134,7 @@ export default function Navbar() {
                 <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar" title={user.name}>
                   <div className="w-10 rounded-full ring ring-primary ring-offset-2 ring-offset-base-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={user.image || `https://i.pravatar.cc/150?u=${encodeURIComponent(user.email)}`} alt={user.name || "Profile"} />
+                    <img src={user.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name || "Bechedaw User")}&background=059669&color=fff&size=150`} alt={user.name || "Profile"} />
                   </div>
                 </div>
                 <ul tabIndex={0} className="menu dropdown-content bg-base-100 rounded-box z-50 mt-3 w-64 p-2 shadow-lg border border-base-300">

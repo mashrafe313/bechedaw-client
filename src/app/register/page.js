@@ -52,7 +52,7 @@ export default function RegisterPage() {
       await register({
         name: form.get("name").trim(),
         email: form.get("email").trim(),
-        photo: photo || form.get("photo")?.trim(),
+        photo: photo || form.get("photo")?.trim() || `https://ui-avatars.com/api/?name=${encodeURIComponent(form.get("name").trim())}&background=059669&color=fff&size=150`,
         password,
         role,
         businessName: form.get("businessName")?.trim(),

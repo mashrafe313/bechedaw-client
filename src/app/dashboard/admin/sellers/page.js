@@ -99,7 +99,7 @@ export default function AdminSellersPage() {
                   <td>
                     <div className="flex items-center gap-3">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={s.image || `https://i.pravatar.cc/100?u=${encodeURIComponent(s.email)}`} alt="" className="w-11 h-11 rounded-full" />
+                      <img src={s.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(s.name || "Seller")}&background=059669&color=fff&size=100`} alt="" className="w-11 h-11 rounded-full" />
                       <div><p className="font-semibold">{s.name}</p><p className="text-xs opacity-60">{s.email}</p></div>
                     </div>
                   </td>

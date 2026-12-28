@@ -67,7 +67,7 @@ export default function ProfileForm({ seller = false }) {
           <div className="avatar">
             <div className="w-28 rounded-full ring ring-primary ring-offset-4 ring-offset-base-100">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={form.image || `https://i.pravatar.cc/150?u=${encodeURIComponent(user?.email || "")}`} alt={form.name} />
+              <img src={form.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.name || "User")}&background=059669&color=fff&size=150`} alt={form.name} />
             </div>
           </div>
           <button

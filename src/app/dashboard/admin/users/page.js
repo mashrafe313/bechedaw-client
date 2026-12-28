@@ -59,7 +59,7 @@ export default function AdminUsersPage() {
                   <td>
                     <div className="flex items-center gap-3">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={u.image || `https://i.pravatar.cc/100?u=${encodeURIComponent(u.email)}`} alt="" className="w-11 h-11 rounded-full" />
+                      <img src={u.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(u.name || "User")}&background=059669&color=fff&size=100`} alt="" className="w-11 h-11 rounded-full" />
                       <div><p className="font-semibold">{u.name}</p><p className="text-xs opacity-60">{u.email}</p></div>
                     </div>
                   </td>

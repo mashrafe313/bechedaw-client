@@ -64,7 +64,7 @@ export default function DashboardShell({ role, title, children }) {
           <div className="avatar">
             <div className="w-12 rounded-full ring ring-primary ring-offset-2 ring-offset-base-100">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={user?.image || `https://i.pravatar.cc/150?u=${encodeURIComponent(user?.email || "")}`} alt={user?.name || ""} />
+              <img src={user?.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.name || "Bechedaw User")}&background=059669&color=fff&size=150`} alt={user?.name || ""} />
             </div>
           </div>
           <div className="min-w-0">

@@ -121,7 +121,7 @@ export default function ListingDetailsPage() {
 
           <div className="card bg-base-100 border border-base-300 shadow-sm p-5 mt-7 flex flex-row items-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`https://i.pravatar.cc/150?u=${encodeURIComponent(listing.sellerEmail)}`} alt="" className="w-14 h-14 rounded-full" />
+            <img src={`https://ui-avatars.com/api/?name=${encodeURIComponent(listing.sellerName || "Seller")}&background=059669&color=fff&size=150`} alt="" className="w-14 h-14 rounded-full" />
             <div className="flex-1 min-w-0">
               <p className="font-bold flex items-center gap-1.5">
                 {listing.sellerName || "Verified Seller"} <BadgeCheck size={17} className="text-primary" />

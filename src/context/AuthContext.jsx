@@ -9,9 +9,9 @@ const AuthContext = createContext(null);
 // Documented test accounts (README). With BetterAuth enabled they are
 // registered once on the live site and their roles seeded on the server.
 export const TEST_ACCOUNTS = [
-  { name: "Admin", email: "admin@bechedaw.com", password: "Admin@123", role: "admin", image: "https://i.pravatar.cc/150?img=13" },
-  { name: "Demo Seller", email: "seller@bechedaw.com", password: "Seller@123", role: "seller", sellerStatus: "approved", businessName: "Demo Seller Store", image: "https://i.pravatar.cc/150?img=32" },
-  { name: "Demo User", email: "user@bechedaw.com", password: "User@123", role: "user", image: "https://i.pravatar.cc/150?img=5" },
+  { name: "Admin", email: "admin@bechedaw.com", password: "Admin@123", role: "admin", image: "https://ui-avatars.com/api/?name=Admin&background=059669&color=fff&size=150" },
+  { name: "Demo Seller", email: "seller@bechedaw.com", password: "Seller@123", role: "seller", sellerStatus: "approved", businessName: "Demo Seller Store", image: "https://ui-avatars.com/api/?name=Demo+Seller&background=059669&color=fff&size=150" },
+  { name: "Demo User", email: "user@bechedaw.com", password: "User@123", role: "user", image: "https://ui-avatars.com/api/?name=Demo+User&background=059669&color=fff&size=150" },
 ];
 
 async function mintApiToken(user) {
@@ -148,7 +148,7 @@ export function AuthProvider({ children }) {
       if (error) throw new Error(error.message || "Google sign-in failed");
       return null;
     }
-    const u = { name: "Demo User", email: "user@bechedaw.com", role: "user", image: "https://i.pravatar.cc/150?img=5", wishlist: [] };
+    const u = { name: "Demo User", email: "user@bechedaw.com", role: "user", image: "https://ui-avatars.com/api/?name=Demo+User&background=059669&color=fff&size=150", wishlist: [] };
     persistDemo(u);
     await mintApiToken(u);
     return u;

@@ -197,7 +197,7 @@ export default function HomePage() {
                 <blockquote className="opacity-85 mt-3 leading-relaxed">“{r.comment}”</blockquote>
                 <figcaption className="flex items-center gap-3 mt-5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={r.reviewerImage || `https://i.pravatar.cc/100?u=${r.reviewerEmail}`} alt="" className="w-10 h-10 rounded-full" />
+                  <img src={r.reviewerImage || `https://ui-avatars.com/api/?name=${encodeURIComponent(r.reviewerName || "Buyer")}&background=059669&color=fff&size=100`} alt="" className="w-10 h-10 rounded-full" />
                   <div>
                     <p className="font-bold text-sm">{r.reviewerName}</p>
                     <p className="text-xs opacity-60">bought {r.listingTitle}</p>

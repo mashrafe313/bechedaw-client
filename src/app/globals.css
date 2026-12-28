@@ -25,5 +25,11 @@
 }
 
 html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; max-width: 100%; }
+img, video { max-width: 100%; }
+@media (max-width: 640px) {
+  .table { font-size: 0.85rem; }
+  .dropdown-content { max-width: calc(100vw - 1.5rem); }
+}
 body { font-family: var(--font-inter), system-ui, sans-serif; }
 h1, h2, h3, .font-display { font-family: var(--font-sora), var(--font-inter), system-ui, sans-serif; }
