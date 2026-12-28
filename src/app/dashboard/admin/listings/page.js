@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Check, Search, Star, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
@@ -7,10 +9,11 @@ import DashboardShell from "@/components/DashboardShell";
 import { ConfirmModal, EmptyState, StatusBadge } from "@/components/Shared";
 import { api, taka, formatDate } from "@/lib/api";
 
-export default function AdminListingsPage() {
+function AdminListings() {
+  const params = useSearchParams();
   const [listings, setListings] = useState(null);
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState(params.get("status") || "");
   const [sort, setSort] = useState("newest");
   const [toRemove, setToRemove] = useState(null);
 
@@ -95,5 +98,13 @@ export default function AdminListingsPage() {
         onClose={() => setToRemove(null)}
       />
     </DashboardShell>
+  );
+}
+
+export default function AdminListingsPage() {
+  return (
+    <Suspense fallback={<div className="skeleton h-64 w-full m-8" />}>
+      <AdminListings />
+    </Suspense>
   );
 }
