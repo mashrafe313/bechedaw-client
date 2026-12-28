@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Package, ShieldCheck, Tags, Users, Wallet } from "lucide-react";
 import DashboardShell from "@/components/DashboardShell";
 import { CategoryBarChart, StatusPieChart, TrendChart } from "@/components/Charts";
@@ -20,6 +21,18 @@ export default function AdminDashboardPage() {
         <StatCard icon={Package} label="Total orders" value={stats?.totalOrders ?? "–"} href="/dashboard/admin/orders" />
         <StatCard icon={Wallet} label="Total revenue" value={stats ? taka(stats.totalRevenue) : "–"} href="/dashboard/admin/transactions" />
       </div>
+      {((stats?.listingsByStatus?.pending || 0) > 0 || (stats?.pendingSellers || 0) > 0) && (
+        <div className="alert alert-warning mt-8 shadow-sm">
+          <ShieldCheck size={20} />
+          <span>
+            <strong>Moderation waiting:</strong> {stats?.listingsByStatus?.pending || 0} listing(s) and {stats?.pendingSellers || 0} seller(s) need review.
+          </span>
+          <span className="flex gap-2">
+            <Link href="/dashboard/admin/listings?status=pending" className="btn btn-sm">Review Listings</Link>
+            <Link href="/dashboard/admin/sellers" className="btn btn-sm btn-outline">Review Sellers</Link>
+          </span>
+        </div>
+      )}
       <div className="grid gap-6 xl:grid-cols-2 mt-8">
         <TrendChart title="Monthly orders" data={stats?.monthlyOrders} />
         <TrendChart title="Monthly revenue (BDT)" data={stats?.monthlyRevenue} dataKey="amount" color="#b45309" />
