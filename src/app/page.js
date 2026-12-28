@@ -54,11 +54,11 @@ export default function HomePage() {
         <img
           src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1800&q=80"
           alt="Community marketplace"
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
+          className="absolute inset-0 h-full w-full min-h-full object-cover object-center opacity-30"
         />
         <div className="relative max-w-7xl mx-auto px-4 py-24 md:py-32">
           <motion.div {...fadeUp} className="max-w-3xl">
-            <span className="badge badge-accent badge-lg font-semibold">🇧🇩 Bangladesh&apos;s community marketplace</span>
+            <span className="badge badge-accent h-auto min-h-8 py-1.5 px-4 whitespace-normal text-center leading-snug font-semibold">🇧🇩 Bangladesh&apos;s community marketplace</span>
             <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mt-5">
               Buy &amp; sell pre-owned goods, <span className="text-accent">without the chaos.</span>
             </h1>
