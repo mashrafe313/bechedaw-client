@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BadgeCheck, Eye, Heart, MapPin, ShieldCheck, ShoppingBag, Star } from "lucide-react";
+import { BadgeCheck, Eye, Heart, MapPin, Share2, ShieldCheck, ShoppingBag, Star } from "lucide-react";
 import { toast } from "sonner";
 import { api, taka, formatDate } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
@@ -142,10 +142,24 @@ export default function ListingDetailsPage() {
               {buying ? <span className="loading loading-spinner loading-sm" /> : <ShoppingBag size={19} />}
               {listing.status === "sold" ? "Sold Out" : isOwner ? "Your Listing" : "Buy Now"}
             </button>
+            <button
+              onClick={async () => {
+                const url = window.location.href;
+                if (navigator.share) { try { await navigator.share({ title: listing.title, url }); } catch { /* dismissed */ } }
+                else { await navigator.clipboard.writeText(url); toast.success("Listing link copied"); }
+              }}
+              className="btn btn-outline btn-lg gap-2"
+            >
+              <Share2 size={19} /> Share
+            </button>
             <button onClick={toggleWishlist} className="btn btn-outline btn-lg gap-2">
               <Heart size={19} className={saved ? "fill-error text-error" : ""} />
               {saved ? "Saved" : "Save"}
             </button>
+          </div>
+          <div className="alert bg-base-100 border border-base-300 mt-6 text-sm">
+            <ShieldCheck size={18} className="text-primary shrink-0" />
+            <span><strong>Stay safe:</strong> inspect the item on delivery, keep payment inside Bechedaw checkout, and never share OTPs or advance payments outside the platform.</span>
           </div>
           <p className="text-sm opacity-65 mt-4 flex items-center gap-2">
             <ShieldCheck size={16} className="text-primary" />
