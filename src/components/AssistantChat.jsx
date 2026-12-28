@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Bot, Send, Sparkles, X } from "lucide-react";
+import { Bot, RotateCcw, Send, Sparkles, X } from "lucide-react";
 import { api, taka } from "@/lib/api";
 
 // Bechedaw Assistant — AI shopping chat. All AI calls go through the backend;
@@ -73,7 +73,15 @@ export default function AssistantChat() {
               <p className="font-bold leading-tight">Bechedaw Assistant</p>
               <p className="text-xs opacity-85">AI shopping help · real listings only</p>
             </div>
-            <button className="btn btn-ghost btn-circle btn-sm ml-auto text-primary-content" onClick={() => setOpen(false)} aria-label="Close chat">
+            <button
+              className="btn btn-ghost btn-circle btn-sm ml-auto text-primary-content"
+              onClick={() => setMessages([{ role: "assistant", text: "Fresh start! What are you looking for today?", listings: [] }])}
+              aria-label="Clear conversation"
+              title="Clear conversation"
+            >
+              <RotateCcw size={16} />
+            </button>
+            <button className="btn btn-ghost btn-circle btn-sm text-primary-content" onClick={() => setOpen(false)} aria-label="Close chat">
               <X size={18} />
             </button>
           </header>
